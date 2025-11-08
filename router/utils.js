@@ -57,6 +57,20 @@ export const setInnerHTML = (dom, html) => {
   });
 };
 
+export const routerFormat = (routes) => {
+  const router = new Map();
+  routes.forEach((el) => {
+    router.set(`${el.path}`, { ...el });
+    (Array.isArray(el.children) ? el.children : []).forEach((ell, i) => {
+      if (i == 0) {
+        router.set(`${el.path}`, { ...el, ...ell });
+      }
+      router.set(`${el.path}${ell.path}`, { ...el, ...ell });
+    });
+  });
+  return router;
+};
+
 /** 路由渲染 */
 export const render = (data) => {
   const arr = [];

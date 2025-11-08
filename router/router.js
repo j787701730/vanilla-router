@@ -1,18 +1,10 @@
-import { getHash, render } from "./utils.js";
+import { getHash, render, routerFormat } from "./utils.js";
 
 class Router {
   router = new Map();
   constructor(routes) {
     const hash = getHash();
-    routes.forEach((el) => {
-      this.router.set(`${el.path}`, { ...el });
-      (Array.isArray(el.children) ? el.children : []).forEach((ell, i) => {
-        if (i == 0) {
-          this.router.set(`${el.path}`, { ...el, ...ell });
-        }
-        this.router.set(`${el.path}${ell.path}`, { ...el, ...ell });
-      });
-    });
+    this.router = routerFormat(routes);
     console.log(this.router);
     // console.log(getURLSearchParams().get('a'));
 
